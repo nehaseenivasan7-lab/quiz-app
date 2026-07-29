@@ -4,28 +4,255 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Quiz App</title>
-<link rel="stylesheet" href="style.css">
-</head>
 
+<link rel="stylesheet" href="style.css">
+
+</head>
 <body>
 
-<div class="container">
+<!-- LOGIN PAGE -->
 
-    <h1>Quiz App</h1>
+<div class="container" id="loginPage">
 
-    <div id="quiz-box">
+    <h1>🎯 Quiz App</h1>
 
-        <h2 id="question">Loading...</h2>
+    <input type="text" id="studentName" placeholder="Enter Your Name">
 
-        <div id="options"></div>
+    <input type="text" id="registerNo" placeholder="Enter Register Number">
 
-        <button id="nextBtn">Next</button>
-
-        <h3 id="score"></h3>
-
-    </div>
+    <button onclick="showInstructions()">
+        Continue
+    </button>
 
 </div>
+
+
+
+<!-- INSTRUCTION PAGE -->
+
+<div class="container hidden" id="instructionPage">
+
+<h1>Quiz Instructions</h1>
+
+<div class="instructionBox">
+
+<p>👤 Name :
+<span id="displayName"></span>
+</p>
+
+<p>🆔 Register No :
+<span id="displayReg"></span>
+</p>
+
+<hr>
+
+<p>📌 Total Questions : <b>20</b></p>
+
+<p>⏰ Time : <b>20 Minutes</b></p>
+
+<p>✅ Each Correct Answer = 1 Mark</p>
+
+<p>❌ No Negative Mark</p>
+
+<p>👉 Click Start Quiz to begin.</p>
+
+</div>
+
+<button onclick="startQuiz()">
+
+Start Quiz
+
+</button>
+
+</div>
+
+
+
+
+<!-- QUIZ PAGE -->
+
+<div class="container hidden" id="quizPage">
+
+<div class="topBar">
+
+<div>
+
+Student :
+<b id="quizStudent"></b>
+
+</div>
+
+<div>
+
+Time :
+
+<span id="timer">
+
+20:00
+
+</span>
+
+</div>
+
+</div>
+
+
+
+<div class="progress">
+
+<div id="progressBar"></div>
+
+</div>
+
+
+<h3 id="questionNumber">
+
+Question 1 of 20
+
+</h3>
+
+
+<h2 id="question">
+
+Loading...
+
+</h2>
+
+
+
+<div id="options">
+
+</div>
+
+
+
+<div class="buttonGroup">
+
+<button id="prevBtn">
+
+Previous
+
+</button>
+
+<button id="nextBtn">
+
+Next
+
+</button>
+
+</div>
+
+
+<div class="scoreArea">
+
+Correct :
+<span id="correctCount">
+
+0
+
+</span>
+
+|
+
+Wrong :
+<span id="wrongCount">
+
+0
+
+</span>
+
+</div>
+
+</div>
+
+
+
+
+
+<!-- RESULT PAGE -->
+
+<div class="container hidden" id="resultPage">
+
+<h1>
+
+Quiz Completed 🎉
+
+</h1>
+
+<h2 id="studentResult">
+
+</h2>
+
+<hr>
+
+<p>
+
+Total Questions :
+
+<span id="totalQuestions">
+
+20
+
+</span>
+
+</p>
+
+<p>
+
+Correct Answers :
+
+<span id="correctAnswers">
+
+0
+
+</span>
+
+</p>
+
+<p>
+
+Wrong Answers :
+
+<span id="wrongAnswers">
+
+0
+
+</span>
+
+</p>
+
+<p>
+
+Percentage :
+
+<span id="percentage">
+
+0%
+
+</span>
+
+</p>
+
+<p>
+
+Grade :
+
+<span id="grade">
+
+A
+
+</span>
+
+</p>
+
+<button onclick="location.reload()">
+
+Restart Quiz
+
+</button>
+
+</div>
+
 
 <script src="script.js"></script>
 
